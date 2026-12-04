@@ -254,46 +254,32 @@ export function buildWhatsAppMatchOpenUrl(game) {
 /**
  * Prefilled WhatsApp chase for the players who played but have not recorded goals/assists.
  *
- * The counterpart to the RSVP nudge, at the other end of a match's life. Same shape for the
- * same reason — who/when/where, then the tally, then the names, then one link.
+ * The counterpart to the RSVP nudge, at the other end of a match's life, and the same shape
+ * since 2026-12-04: fixture, the owing names in bold caps, one tally line, the link.
  *
- * Two deliberate omissions. The goals line is skipped when there is **no final score yet**:
- * that is the admin's own job, not something to chase the group for. And when the window has
- * already closed the message says so rather than pointing people at inputs that are disabled
- * — an admin can still enter them, so the ask changes rather than disappearing.
+ * The goals clause is skipped when there is **no final score yet** (the admin's own job, not
+ * something to chase the group for). Once the window has closed the tally line says so rather
+ * than pointing people at disabled inputs — an admin can still enter them.
  */
 export function buildWhatsAppStatsChaseUrl(game, missingNames, statsSnapshot = {}) {
   // Straight onto the Game stats tab — the link is only ever an ask to fill it in.
   const shareUrl = buildCurrentPageGameShareUrl(game.id, game.season_slug, { tab: "stats" });
-  const {
-    played = 0,
-    recorded = 0,
-    goalsRecorded = 0,
-    goalsFinal = null,
-    frozen = false,
-    freezeDays = 2,
-  } = statsSnapshot;
+  const { played = 0, recorded = 0, goalsRecorded = 0, goalsFinal = null, frozen = false } =
+    statsSnapshot;
 
   const owingNames = (missingNames || []).map((n) => String(n ?? "").trim()).filter(Boolean);
   const lines = formatFixtureShareLines(game, { bold: true });
 
-  const tally = [`${recorded} of ${played} recorded`];
-  if (goalsFinal != null) tally.push(`${goalsRecorded} of ${goalsFinal} goals in`);
-  lines.push("", `*Stats* · ${tally.join(" · ")}`);
+  const owing = formatNameList(owingNames).toLocaleUpperCase("nl-BE");
+  lines.push("");
+  if (owing) lines.push(`*${owing}* — no stats yet!`);
 
-  const owing = formatNameList(owingNames);
-  if (owing) lines.push("", `Still to add: ${owing}.`);
+  const tally = [`Stats ${recorded} of ${played}`];
+  if (goalsFinal != null) tally.push(`Goals ${goalsRecorded} of ${goalsFinal}`);
+  if (frozen) tally.push("Locked, send them to me");
+  lines.push(tally.join(" · "));
 
-  lines.push(
-    frozen
-      ? "Stats are locked now — send them to me and I'll add them."
-      : `Stats lock ${freezeDays} days after the match.`,
-    "",
-    "Add yours (or a teammate's) here:",
-    shareUrl,
-    "",
-    BOT_SIGNATURE
-  );
+  lines.push("", shareUrl, "", BOT_SIGNATURE);
 
   return `https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`;
 }

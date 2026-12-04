@@ -411,6 +411,10 @@ Fixtures / More / Stats tabs. Use it for any layout work; it also prints `scroll
   guests into more of the season metrics/tables.
 
 ## Session log
+- **2026-12-04 (evening)** — *Stats chase shortened to the nudge's shape (owner).* `buildWhatsAppStatsChaseUrl` now
+  reads: fixture + when/where + final score, then `*JAN AND PIET* — no stats yet!`, one tally line
+  `Stats 5 of 8 · Goals 3 of 4` (goals only once the score is in; `· Locked, send them to me` once frozen), then the
+  stats-tab link and the signature. The "Stats lock N days" line and "Add yours here:" are gone. Tests updated.
 - **2026-12-04 (later)** — *No emoji in prefilled WhatsApp text.* The ⚠️/👉 in the new nudge arrived as `?`
   diamonds in the owner's WhatsApp draft (wa.me prefill garbles them), so both are gone; a test now
   rejects any emoji in the nudge. Keep emoji out of every `wa.me` message.

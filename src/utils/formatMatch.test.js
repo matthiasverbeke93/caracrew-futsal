@@ -224,21 +224,21 @@ describe("buildWhatsAppStatsChaseUrl", () => {
   const PLAYED = { ...GAME, home_score: 4, away_score: 3 };
   const snapshot = { played: 8, recorded: 5, goalsRecorded: 3, goalsFinal: 4, freezeDays: 2 };
 
-  it("leads with the fixture and its final score, then the stats tally", () => {
-    const msg = messageOf(buildWhatsAppStatsChaseUrl(PLAYED, ["Jan"], snapshot));
+  it("leads with the fixture and score, then the names in bold caps, then one tally line", () => {
+    const msg = messageOf(buildWhatsAppStatsChaseUrl(PLAYED, ["Jan", "Piet", "Bram"], snapshot));
     const lines = msg.split("\n");
     expect(lines[0]).toBe("*K. Caracrew SK vs Nova FC*");
     expect(lines[1]).toMatch(WHEN_WHERE);
-    expect(msg).toContain("Final score 4 – 3");
-    expect(msg).toContain("*Stats* · 5 of 8 recorded · 3 of 4 goals in");
+    expect(lines[2]).toBe("Final score 4 – 3");
+    expect(lines[4]).toBe("*JAN, PIET AND BRAM* — no stats yet!");
+    expect(lines[5]).toBe("Stats 5 of 8 · Goals 3 of 4");
   });
 
-  it("lists who still owes stats as a sentence", () => {
-    const msg = messageOf(buildWhatsAppStatsChaseUrl(PLAYED, ["Jan", "Piet", "Bram"], snapshot));
-    expect(msg).toContain("Still to add: Jan, Piet and Bram.");
-    expect(msg).toContain("Add yours (or a teammate's) here:");
+  it("closes with the stats-tab link and the signature", () => {
+    const msg = messageOf(buildWhatsAppStatsChaseUrl(PLAYED, ["Jan"], snapshot));
     expect(msg).toContain("game=42");
     expect(msg).toContain("tab=stats");
+    expect(msg).not.toMatch(/\p{Extended_Pictographic}/u);
     expect(msg.trimEnd().endsWith("_— Attendance Bot 3000_")).toBe(true);
   });
 
@@ -246,24 +246,23 @@ describe("buildWhatsAppStatsChaseUrl", () => {
     const msg = messageOf(
       buildWhatsAppStatsChaseUrl(GAME, ["Jan"], { ...snapshot, goalsFinal: null })
     );
-    expect(msg).toContain("*Stats* · 5 of 8 recorded");
-    expect(msg).not.toContain("goals in");
+    expect(msg).toContain("Stats 5 of 8");
+    expect(msg).not.toContain("Goals");
   });
 
-  it("changes the ask once the window has closed rather than pointing at dead inputs", () => {
+  it("says so on the tally line once the window has closed", () => {
     const open = messageOf(buildWhatsAppStatsChaseUrl(PLAYED, ["Jan"], snapshot));
-    expect(open).toContain("Stats lock 2 days after the match.");
+    expect(open).not.toContain("Locked");
     const shut = messageOf(
       buildWhatsAppStatsChaseUrl(PLAYED, ["Jan"], { ...snapshot, frozen: true })
     );
-    expect(shut).toContain("Stats are locked now");
-    expect(shut).not.toContain("Stats lock 2 days");
+    expect(shut).toContain("Stats 5 of 8 · Goals 3 of 4 · Locked, send them to me");
   });
 
   it("still sends a usable message when nobody is named", () => {
     const msg = messageOf(buildWhatsAppStatsChaseUrl(PLAYED, [], snapshot));
-    expect(msg).not.toContain("Still to add:");
-    expect(msg).toContain("*Stats* · 5 of 8 recorded");
+    expect(msg).not.toContain("no stats yet");
+    expect(msg).toContain("Stats 5 of 8");
   });
 });
 

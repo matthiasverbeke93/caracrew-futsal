@@ -325,14 +325,15 @@ export function buildWhatsAppNudgeUrl(game, missingNames, rosterSnapshot = {}) {
   // a wa.me link cannot carry real @mentions, so this is the loudest call-out we have.
   const waiting = formatNameList(waitingNames).toLocaleUpperCase("nl-BE");
   lines.push("");
-  if (waiting) lines.push(`⚠️ *${waiting}* — no reply yet!`);
+  // No emoji: WhatsApp's link prefill turns them into "?" diamonds on some clients.
+  if (waiting) lines.push(`*${waiting}* — no reply yet!`);
 
   // One short tally line. Roster figures only; playing guests ride along on "In"
   // because they are the only guest status that changes who turns up.
   const guestNote = guestPlaying > 0 ? ` (+${guestPlaying} guest${guestPlaying === 1 ? "" : "s"})` : "";
   lines.push(`In ${playing}${guestNote} · If needed ${if_needed} · Out ${cant}`);
 
-  lines.push("", `👉 ${shareUrl}`, "", BOT_SIGNATURE);
+  lines.push("", shareUrl, "", BOT_SIGNATURE);
 
   return `https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`;
 }

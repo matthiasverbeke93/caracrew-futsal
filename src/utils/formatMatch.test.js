@@ -167,7 +167,7 @@ describe("buildWhatsAppNudgeUrl", () => {
 
   it("calls the missing players out in bold caps, straight after the fixture", () => {
     const lines = messageOf(buildWhatsAppNudgeUrl(GAME, ["Jan", "Piet", "Bram"], snapshot)).split("\n");
-    expect(lines[3]).toBe("⚠️ *JAN, PIET AND BRAM* — no reply yet!");
+    expect(lines[3]).toBe("*JAN, PIET AND BRAM* — no reply yet!");
   });
 
   it("keeps the tally to one line, with playing guests on 'In'", () => {
@@ -184,7 +184,8 @@ describe("buildWhatsAppNudgeUrl", () => {
 
   it("closes with the link and the signature", () => {
     const msg = messageOf(buildWhatsAppNudgeUrl(GAME, ["Jan"], snapshot));
-    expect(msg).toMatch(/👉 \S*game=42/);
+    expect(msg).toMatch(/\n\S*game=42/);
+    expect(msg).not.toMatch(/\p{Extended_Pictographic}/u);
     expect(msg.trimEnd().endsWith("_— Attendance Bot 3000_")).toBe(true);
   });
 

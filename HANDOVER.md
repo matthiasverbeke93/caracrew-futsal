@@ -411,6 +411,9 @@ Fixtures / More / Stats tabs. Use it for any layout work; it also prints `scroll
   guests into more of the season metrics/tables.
 
 ## Session log
+- **2026-12-04 (later)** — *No emoji in prefilled WhatsApp text.* The ⚠️/👉 in the new nudge arrived as `?`
+  diamonds in the owner's WhatsApp draft (wa.me prefill garbles them), so both are gone; a test now
+  rejects any emoji in the nudge. Keep emoji out of every `wa.me` message.
 - **2026-12-04** — *Nudge message shorter, names called out (owner).* `buildWhatsAppNudgeUrl` now reads: fixture +
   when/where, then `⚠️ *KOEN, DAVID AND LENNART* — no reply yet!` (bold caps — wa.me can't prefill real @mentions),
   one tally line `In 4 (+1 guest) · If needed 2 · Out 3`, then `👉 <link>` and the signature. The roster-size,

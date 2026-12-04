@@ -414,6 +414,9 @@ Fixtures / More / Stats tabs. Use it for any layout work; it also prints `scroll
 - **2026-12-04 (later)** — *No emoji in prefilled WhatsApp text.* The ⚠️/👉 in the new nudge arrived as `?`
   diamonds in the owner's WhatsApp draft (wa.me prefill garbles them), so both are gone; a test now
   rejects any emoji in the nudge. Keep emoji out of every `wa.me` message.
+  **Not a bug, don't chase it:** in WhatsApp's desktop/web *draft* box, bold/italic/link colouring drifts one
+  character earlier per line break above it (the composer counts `\n` as two). The sent message renders
+  correctly (owner confirmed 2026-12-04).
 - **2026-12-04** — *Nudge message shorter, names called out (owner).* `buildWhatsAppNudgeUrl` now reads: fixture +
   when/where, then `⚠️ *KOEN, DAVID AND LENNART* — no reply yet!` (bold caps — wa.me can't prefill real @mentions),
   one tally line `In 4 (+1 guest) · If needed 2 · Out 3`, then `👉 <link>` and the signature. The roster-size,

@@ -165,36 +165,26 @@ describe("buildWhatsAppNudgeUrl", () => {
     expect(lines[1]).toMatch(WHEN_WHERE);
   });
 
-  it("prints a roster tally that adds up to the roster size", () => {
-    const msg = messageOf(buildWhatsAppNudgeUrl(GAME, ["Koen", "David", "Lennart"], snapshot));
-    expect(msg).toContain("*Roster (12)* · In 4 · If needed 2 · Out 3 · No reply 3");
-    expect(snapshot.playing + snapshot.if_needed + snapshot.cant + 3).toBe(snapshot.fixedRoster);
+  it("calls the missing players out in bold caps, straight after the fixture", () => {
+    const lines = messageOf(buildWhatsAppNudgeUrl(GAME, ["Jan", "Piet", "Bram"], snapshot)).split("\n");
+    expect(lines[3]).toBe("⚠️ *JAN, PIET AND BRAM* — no reply yet!");
   });
 
-  it("takes 'No reply' from the names it lists, so the two can never disagree", () => {
-    // A stale `missing` in the snapshot must not win over the actual list.
-    const msg = messageOf(buildWhatsAppNudgeUrl(GAME, ["Koen", "David"], { ...snapshot, missing: 6 }));
-    expect(msg).toContain("No reply 2");
-    expect(msg).not.toContain("No reply 6");
-    expect(msg).toContain("Still waiting on Koen and David.");
-  });
-
-  it("keeps guests on their own line and only mentions statuses that happened", () => {
+  it("keeps the tally to one line, with playing guests on 'In'", () => {
     const msg = messageOf(buildWhatsAppNudgeUrl(GAME, ["Jan"], snapshot));
-    expect(msg).toContain("*Guests (1)* · 1 in");
-    expect(msg).not.toContain("0 out");
-  });
-
-  it("drops the guest line entirely when there are no guests", () => {
-    const msg = messageOf(buildWhatsAppNudgeUrl(GAME, ["Jan"], { ...snapshot, guests: 0 }));
+    expect(msg).toContain("In 4 (+1 guest) · If needed 2 · Out 3");
+    expect(msg).not.toContain("Roster");
     expect(msg).not.toContain("Guests");
   });
 
-  it("lists the missing players as a sentence and closes with the link", () => {
-    const msg = messageOf(buildWhatsAppNudgeUrl(GAME, ["Jan", "Piet", "Bram"], snapshot));
-    expect(msg).toContain("Still waiting on Jan, Piet and Bram.");
-    expect(msg).toContain("Confirm here:");
-    expect(msg).toContain("game=42");
+  it("drops the guest note when no guest is playing", () => {
+    const msg = messageOf(buildWhatsAppNudgeUrl(GAME, ["Jan"], { ...snapshot, guestPlaying: 0 }));
+    expect(msg).toContain("In 4 · If needed 2 · Out 3");
+  });
+
+  it("closes with the link and the signature", () => {
+    const msg = messageOf(buildWhatsAppNudgeUrl(GAME, ["Jan"], snapshot));
+    expect(msg).toMatch(/👉 \S*game=42/);
     expect(msg.trimEnd().endsWith("_— Attendance Bot 3000_")).toBe(true);
   });
 
@@ -203,8 +193,7 @@ describe("buildWhatsAppNudgeUrl", () => {
       buildWhatsAppNudgeUrl({ ...GAME, game_date: null, game_time: null, location: "" }, [], snapshot)
     );
     expect(msg.split("\n")[1]).toBe("");
-    expect(msg).not.toContain("Still waiting on");
-    expect(msg).toContain("No reply 0");
+    expect(msg).not.toContain("no reply yet");
   });
 });
 

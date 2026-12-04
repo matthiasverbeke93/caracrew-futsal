@@ -309,56 +309,30 @@ function formatNameList(names) {
 /**
  * Prefilled WhatsApp nudge for the fixed players who still owe an RSVP.
  *
- * Shape matters here: this lands in a group chat where messages get skimmed on a
- * phone, so it opens with who/when/where (the full date, not just the weekday — a
- * nudge sent days ahead has to say *which* match), then the tally, then the names,
- * then a single link.
- *
- * The tally is **roster-only and adds up to the roster size**, with guests on their
- * own line. Mixing the two (guests inside In/If needed/Out, "No reply" counting
- * fixed players only) produced a line whose numbers could not be reconciled against
- * the squad size — In 5 · … · No reply 6 next to "12 in the roster" invites exactly
- * the question "what does that mean?". `No reply` is taken from the names we are
- * about to list, so the count and the list can never disagree.
+ * Kept short for a skimmed group chat: fixture + when/where (the full date — a nudge
+ * sent days ahead has to say *which* match), then the missing names in bold caps,
+ * one tally line, and the link. Since 2026-12-04 the names lead and the separate
+ * roster/guest/no-reply lines are gone; the names *are* the "no reply" count.
  */
 export function buildWhatsAppNudgeUrl(game, missingNames, rosterSnapshot = {}) {
   const shareUrl = buildCurrentPageGameShareUrl(game.id, game.season_slug);
-  const {
-    fixedRoster = 0,
-    playing = 0,
-    if_needed = 0,
-    cant = 0,
-    guests = 0,
-    guestPlaying = 0,
-    guestIfNeeded = 0,
-    guestCant = 0,
-  } = rosterSnapshot;
+  const { playing = 0, if_needed = 0, cant = 0, guestPlaying = 0 } = rosterSnapshot;
 
   const waitingNames = (missingNames || []).map((n) => String(n ?? "").trim()).filter(Boolean);
   const lines = formatFixtureShareLines(game, { bold: true });
 
-  lines.push(
-    "",
-    `*Roster (${fixedRoster})* · In ${playing} · If needed ${if_needed} · Out ${cant} · No reply ${waitingNames.length}`
-  );
+  // The names are the point of the message, so they come first, in bold caps —
+  // a wa.me link cannot carry real @mentions, so this is the loudest call-out we have.
+  const waiting = formatNameList(waitingNames).toLocaleUpperCase("nl-BE");
+  lines.push("");
+  if (waiting) lines.push(`⚠️ *${waiting}* — no reply yet!`);
 
-  if (guests > 0) {
-    // Only the statuses that actually happened — "0 out" is noise in a one-guest line.
-    const guestBits = [
-      [guestPlaying, "in"],
-      [guestIfNeeded, "if needed"],
-      [guestCant, "out"],
-    ]
-      .filter(([n]) => n > 0)
-      .map(([n, label]) => `${n} ${label}`);
-    const detail = guestBits.length > 0 ? ` · ${guestBits.join(" · ")}` : "";
-    lines.push(`*Guests (${guests})*${detail}`);
-  }
+  // One short tally line. Roster figures only; playing guests ride along on "In"
+  // because they are the only guest status that changes who turns up.
+  const guestNote = guestPlaying > 0 ? ` (+${guestPlaying} guest${guestPlaying === 1 ? "" : "s"})` : "";
+  lines.push(`In ${playing}${guestNote} · If needed ${if_needed} · Out ${cant}`);
 
-  const waiting = formatNameList(waitingNames);
-  if (waiting) lines.push("", `Still waiting on ${waiting}.`);
-
-  lines.push("", "Confirm here:", shareUrl, "", BOT_SIGNATURE);
+  lines.push("", `👉 ${shareUrl}`, "", BOT_SIGNATURE);
 
   return `https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`;
 }

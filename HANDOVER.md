@@ -411,6 +411,10 @@ Fixtures / More / Stats tabs. Use it for any layout work; it also prints `scroll
   guests into more of the season metrics/tables.
 
 ## Session log
+- **2026-12-04** — *Nudge message shorter, names called out (owner).* `buildWhatsAppNudgeUrl` now reads: fixture +
+  when/where, then `⚠️ *KOEN, DAVID AND LENNART* — no reply yet!` (bold caps — wa.me can't prefill real @mentions),
+  one tally line `In 4 (+1 guest) · If needed 2 · Out 3`, then `👉 <link>` and the signature. The roster-size,
+  guests and "No reply n" lines are gone (the names are the no-reply list). Tests updated.
 - **2026-11-24 (later)** — *Full-time is now kickoff + 1h (owner).* One constant, `FULL_TIME_AFTER_KICKOFF_MS` in
   `utils/motm.js`, drives both MOTM voting opening and the RSVP window moving on (`hasFinished`). `hasKickedOff` now
   reads the kickoff directly via the new `getKickoff` instead of subtracting 2h from the MOTM start. Guide and

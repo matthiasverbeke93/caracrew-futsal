@@ -163,24 +163,6 @@ CATEGORIES:K. Caracrew SK,Futsal
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2627-2026-12-12-1800-hakuna-matata@caracrew.org
-DTSTAMP:20261129T142918Z
-SEQUENCE:9
-LAST-MODIFIED:20261129T142918Z
-DTSTART;TZID=Europe/Brussels:20261212T180000
-DTEND;TZID=Europe/Brussels:20261212T190000
-SUMMARY:Hakuna Matata vs K. Caracrew SK
-LOCATION:Kouter Leest
-DESCRIPTION:Competition: LZV Cup · 26-27\nAway at Hakuna Matata\nVenue: Ko
- uter Leest\nOpponent form: Very easy — position 10\, 1.20 pts/match\n\nM
- atch page: https://caracrew.org/?game=2627-2026-12-12-1800-hakuna-matata&s
- eason=2627
-URL:https://caracrew.org/?game=2627-2026-12-12-1800-hakuna-matata&season=26
- 27
-CATEGORIES:K. Caracrew SK,Futsal
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:2627-2027-01-05-1900-oranje-duivels@caracrew.org
 DTSTAMP:20261204T061607Z
 SEQUENCE:10
@@ -212,6 +194,24 @@ DESCRIPTION:Competition: LZV Cup · 26-27\nHome vs FC Tripel\nVenue: Winket
  h page: https://caracrew.org/?game=2627-2027-01-14-2100-fc-tripel&season=2
  627
 URL:https://caracrew.org/?game=2627-2027-01-14-2100-fc-tripel&season=2627
+CATEGORIES:K. Caracrew SK,Futsal
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2627-2027-01-23-1800-hakuna-matata@caracrew.org
+DTSTAMP:20261209T154023Z
+SEQUENCE:0
+LAST-MODIFIED:20261209T154023Z
+DTSTART;TZID=Europe/Brussels:20270123T180000
+DTEND;TZID=Europe/Brussels:20270123T190000
+SUMMARY:Hakuna Matata vs K. Caracrew SK
+LOCATION:Kouter Leest
+DESCRIPTION:Competition: LZV Cup · 26-27\nAway at Hakuna Matata\nVenue: Ko
+ uter Leest\nOpponent form: Very easy — position 10\, 1.20 pts/match\n\nM
+ atch page: https://caracrew.org/?game=2627-2027-01-23-1800-hakuna-matata&s
+ eason=2627
+URL:https://caracrew.org/?game=2627-2027-01-23-1800-hakuna-matata&season=26
+ 27
 CATEGORIES:K. Caracrew SK,Futsal
 STATUS:CONFIRMED
 END:VEVENT

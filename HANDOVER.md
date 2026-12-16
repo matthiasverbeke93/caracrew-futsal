@@ -411,6 +411,17 @@ Fixtures / More / Stats tabs. Use it for any layout work; it also prints `scroll
   guests into more of the season metrics/tables.
 
 ## Session log
+- **2026-12-16 (later)** — *Two data bugs from the review.*
+  - **A failed reload no longer blanks the app.** Every failed write calls `loadAll()`; offline, that reload
+    failed too and `data || []` replaced games/attendance/stats with nothing, under a "check your connection"
+    toast. Now a failed table keeps its rows (`rowsOrPrevious`, `utils/loadResult.js`, 3 tests), and a failed
+    `games` query keeps everything. A failed **first** load (or season switch) still starts empty — there is
+    nothing of that season to keep — and now toasts *Couldn't load the fixtures*. Checked in a browser with the
+    `games` request blocked; the refresh path needs a signed-in write, so it is covered by the unit test only.
+  - **Adding a guest:** if the RSVP write fails after a new guest's `players` row was inserted, that row is
+    deleted again (admins may delete `players` — `players_admin_write`), so no RSVP-less guest is left behind.
+    Re-adding a known guest who already has a row for this match is refused with a toast instead of silently
+    turning their answer into In.
 - **2026-12-16** — *Mobile batch from a full UI review (owner picked "Mobile batch").*
   - **Fixtures Calendar read backwards within a month** (24 Sep above 6 Sep): `gamesByMonth` inherited the
     List order (played newest-first). Each month is now sorted forwards by kickoff. Played rows show the score.
@@ -423,7 +434,7 @@ Fixtures / More / Stats tabs. Use it for any layout work; it also prints `scroll
   - **Phone stats table fits** (≤560px): Goals/Assists were off-screen (492px table in 340px); now 340 of 340.
   - **Score boxes are admin-only**; everyone else sees the score chip, from kickoff (was: chip + disabled boxes).
   - **Phone top bar hides the form strip** (≤560px) — it squeezed the team name to "K. C…".
-  - Still open from the review: the offline `loadAll` blank-out, the two-step guest add, admin confirmations,
+  - Still open from the review: admin confirmations,
     the claim list (archived/test rows), "Missing" vs "No response" counting guests differently, and the
     stylesheet's ~294 raw hex colours outside `:root`. Signed-in views were not eyeballed (dev hits live DB).
 - **2026-12-04 (evening)** — *Stats chase shortened to the nudge's shape (owner).* `buildWhatsAppStatsChaseUrl` now

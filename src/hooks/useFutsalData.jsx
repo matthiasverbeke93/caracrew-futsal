@@ -11,6 +11,7 @@ import {
   parseFinalScore,
 } from "../utils/game";
 import { useToast } from "./useToast.jsx";
+import { rowsOrPrevious } from "../utils/loadResult";
 import { hasRecordedStats } from "../utils/statsChase";
 import { canWriteStatField, statsEditScope } from "../utils/statsAccess";
 
@@ -82,7 +83,18 @@ export function useFutsalData(seasonSlug, { currentPlayerId, isAdmin } = {}) {
         .eq("season_slug", seasonSlug)
         .order("game_date", { ascending: true });
 
-      if (gamesRes.error) console.error(gamesRes.error);
+      if (gamesRes.error) {
+        // Nothing below can be fetched without the fixture ids. Keep what is on screen
+        // (a refresh after a failed write) rather than replacing it with an empty season.
+        console.error(gamesRes.error);
+        // A refresh only follows a failed write, which has already said so.
+        if (initial && seq === loadSeqRef.current) {
+          // A first load (or a season switch) has nothing of this season to keep.
+          setGames([]);
+          notify(`Couldn't load the fixtures — ${SAVE_FAILED_HINT}`, "error");
+        }
+        return;
+      }
 
       const nextGames = gamesRes.data || [];
       const gameIds = nextGames.map((g) => g.id);
@@ -119,11 +131,14 @@ export function useFutsalData(seasonSlug, { currentPlayerId, isAdmin } = {}) {
       if (seq !== loadSeqRef.current) return;
 
       setGames(nextGames);
-      setPlayers(playersRes.data || []);
-      setAttendance(attendanceRes.data || []);
-      setStats(statsRes.data || []);
-      setMotmVotes(motmRes.data || []);
-      setOpponentStrengths(strengthsRes.data || []);
+      // Per table: a failed refresh keeps the rows already on screen (utils/loadResult.js).
+      // A first load or season switch has nothing of this season to keep.
+      const keep = (res) => (prev) => rowsOrPrevious(res, initial ? [] : prev);
+      setPlayers(keep(playersRes));
+      setAttendance(keep(attendanceRes));
+      setStats(keep(statsRes));
+      setMotmVotes(keep(motmRes));
+      setOpponentStrengths(keep(strengthsRes));
 
       const firstUpcoming = nextGames.find((g) => !isPlayed(g));
       const fallbackId = firstUpcoming?.id || nextGames[0]?.id || null;
@@ -144,7 +159,7 @@ export function useFutsalData(seasonSlug, { currentPlayerId, isAdmin } = {}) {
     } finally {
       if (seq === loadSeqRef.current) setLoading(false);
     }
-  }, [seasonSlug]);
+  }, [seasonSlug, notify]);
 
   useEffect(() => {
     // Load when `seasonSlug` changes; initialises sidebar + selected game from URL.
@@ -606,6 +621,20 @@ export function useFutsalData(seasonSlug, { currentPlayerId, isAdmin } = {}) {
         return;
       }
     }
+    // A known guest who already answered for this match is in the list already; re-adding
+    // them used to overwrite that answer (an "Out" became "In") without a word.
+    if (existingExternal) {
+      const row = attendance.find(
+        (a) => a.game_id === selectedGameId && a.player_id === existingExternal.id
+      );
+      if (row) {
+        notify(
+          `${existingExternal.name} is already in the list for this match — set their RSVP there.`,
+          "error"
+        );
+        return;
+      }
+    }
     const externalId = existingExternal?.id || makeGuestId();
 
     if (!existingExternal) {
@@ -629,6 +658,13 @@ export function useFutsalData(seasonSlug, { currentPlayerId, isAdmin } = {}) {
     });
     if (upsertErr) {
       console.error(upsertErr);
+      // Two writes, not one: undo the player row we just created, or a guest with no
+      // RSVP would sit under "No response" on every fixture. Best effort — if this
+      // fails too, the connection is gone and the admin panel can archive the row.
+      if (!existingExternal) {
+        const { error: undoErr } = await supabase.from("players").delete().eq("id", externalId);
+        if (undoErr) console.error(undoErr);
+      }
       notify(`Couldn't add guest — ${SAVE_FAILED_HINT}`, "error");
       await loadAll();
       return;

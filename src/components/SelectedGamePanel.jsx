@@ -315,8 +315,11 @@ export default function SelectedGamePanel({
     canManageGame,
   });
 
+  // Viewers get the scoreline as a chip; an admin gets the editable boxes instead, so the
+  // score is never shown twice. From kickoff (not midnight), like the boxes.
   const resultChip =
-    played &&
+    scoreOpen &&
+    !canManageGame &&
     selectedGame.home_score != null &&
     selectedGame.away_score != null && (
       <span className="result-chip" title="Caracrew – opponent">
@@ -456,7 +459,7 @@ export default function SelectedGamePanel({
       )}
       {contextRows.length === 1 && <div className="match-context">{contextList}</div>}
 
-      {scoreOpen && (
+      {scoreOpen && canManageGame && (
         <FinalScoreFields
           key={selectedGame.id}
           game={selectedGame}

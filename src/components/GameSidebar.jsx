@@ -226,6 +226,8 @@ export default function GameSidebar({
   nextAttendanceGames,
   motmVotes = [],
   voterUserId = null,
+  /** Phone shell's visible column ("match" | "fixtures"); desktop shows both. */
+  mobileView = "fixtures",
 }) {
   function toggleExtraFilter(filterId) {
     const isActive = gameFilters.includes(filterId);
@@ -252,14 +254,24 @@ export default function GameSidebar({
       groups[monthKey].push(game);
     });
 
+    // A calendar reads forwards in time. `games` arrives upcoming-first with the played
+    // block newest-first (the List view's order), so each month is re-sorted here.
+    for (const list of Object.values(groups)) {
+      list.sort((a, b) => kickoffKey(a).localeCompare(kickoffKey(b)));
+    }
     return Object.entries(groups).sort(([a], [b]) => a.localeCompare(b));
   }, [games]);
 
   useLayoutEffect(() => {
     if (loading || !selectedGameId) return;
+    // On phones the page itself scrolls and the Fixtures column was hidden until now:
+    // centre the selected match (the next one, by default) rather than opening on
+    // September's played games, with "nearest" leaving it under the tab bar.
+    const phone = window.matchMedia?.("(max-width: 1000px)").matches ?? false;
+    if (phone && mobileView !== "fixtures") return;
     const el = document.getElementById(`sidebar-game-${selectedGameId}`);
-    el?.scrollIntoView({ block: "nearest", behavior: "instant" });
-  }, [loading, selectedGameId, showCalendar, games]);
+    el?.scrollIntoView({ block: phone ? "center" : "nearest", behavior: "instant" });
+  }, [loading, selectedGameId, showCalendar, games, mobileView]);
 
   const myAttendanceByGameId = useMemo(() => {
     if (!currentPlayerId) return null;
@@ -449,6 +461,11 @@ export default function GameSidebar({
                               </span>
                             )}
                             <strong>{cleanOpponentName(game.opponent)}</strong>
+                            {playedCal && game.home_score != null && game.away_score != null && (
+                              <span className="result-chip-mini" title="Caracrew – opponent">
+                                {game.home_score}–{game.away_score}
+                              </span>
+                            )}
                             <AttendanceCountChip
                               playing={playing}
                               ifNeeded={ifNeeded}

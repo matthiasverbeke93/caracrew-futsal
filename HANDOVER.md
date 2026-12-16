@@ -411,6 +411,21 @@ Fixtures / More / Stats tabs. Use it for any layout work; it also prints `scroll
   guests into more of the season metrics/tables.
 
 ## Session log
+- **2026-12-16** — *Mobile batch from a full UI review (owner picked "Mobile batch").*
+  - **Fixtures Calendar read backwards within a month** (24 Sep above 6 Sep): `gamesByMonth` inherited the
+    List order (played newest-first). Each month is now sorted forwards by kickoff. Played rows show the score.
+  - **Phone Fixtures opened on September's played games**, the next match below the fold: `GameSidebar` takes
+    `mobileView` and centres the selected match when the Fixtures column appears (desktop keeps `nearest`).
+  - **Read-only attendance rows are just a name** (`.player-card--readonly`, all widths): rows you cannot change
+    (signed out, other players, locked matches) no longer render three greyed-out buttons — the group heading
+    already says In / Out / No response. Phone list went from ~145px to ~38px per player. Admin view unchanged.
+  - **Game stats before kickoff** is one line (`.tab-empty`) instead of warning + empty targets + zero table.
+  - **Phone stats table fits** (≤560px): Goals/Assists were off-screen (492px table in 340px); now 340 of 340.
+  - **Score boxes are admin-only**; everyone else sees the score chip, from kickoff (was: chip + disabled boxes).
+  - **Phone top bar hides the form strip** (≤560px) — it squeezed the team name to "K. C…".
+  - Still open from the review: the offline `loadAll` blank-out, the two-step guest add, admin confirmations,
+    the claim list (archived/test rows), "Missing" vs "No response" counting guests differently, and the
+    stylesheet's ~294 raw hex colours outside `:root`. Signed-in views were not eyeballed (dev hits live DB).
 - **2026-12-04 (evening)** — *Stats chase shortened to the nudge's shape (owner).* `buildWhatsAppStatsChaseUrl` now
   reads: fixture + when/where + final score, then `*JAN AND PIET* — no stats yet!`, one tally line
   `Stats 5 of 8 · Goals 3 of 4` (goals only once the score is in; `· Locked, send them to me` once frozen), then the

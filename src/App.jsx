@@ -471,6 +471,7 @@ export default function App() {
           nextAttendanceGames={sidebarNextAttendanceGames}
           motmVotes={motmVotes}
           voterUserId={user?.id ?? null}
+          mobileView={mobileView}
         />
         )}
 

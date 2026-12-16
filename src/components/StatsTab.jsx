@@ -166,12 +166,21 @@ export default function StatsTab({
     if (res.error) setMotmMessage(res.error);
   }
 
+  // Before kickoff there is nothing to record or vote on: one line instead of a warning,
+  // empty targets and a table of greyed-out zeros.
+  if (lockedForFutureGame) {
+    return (
+      <div className="match-tab-content">
+        <p className="tab-empty">
+          Goals, assists and Man of the Match open at kickoff.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="match-tab-content">
       <h2>Goals and assists</h2>
-      {lockedForFutureGame && (
-        <div className="warning-box">Stats can only be entered for games played today or earlier.</div>
-      )}
       {frozen && !canManageGame && (
         <div className="warning-box">
           Stats are locked. This game was played more than {STATS_FREEZE_DAYS} day

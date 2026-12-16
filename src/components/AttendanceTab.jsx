@@ -59,14 +59,6 @@ export default function AttendanceTab({
   // just an extra heading over the same flat list.
   const showGroups = hasAnyAttendanceVote(attendanceGroups);
 
-  function disabledTitle(player) {
-    if (!isSignedIn) return "Sign in to mark attendance";
-    if (lockedBecausePreview) return "RSVP is read-only for this preview season";
-    if (lockedBecausePlayed) return "Attendance is locked — match already played";
-    if (lockedBecauseOutsideWindow) return "RSVP opens when this match is one of the next 3 upcoming games";
-    return `Only ${player.name} or an admin can edit this`;
-  }
-
   function fullTitle(current, next) {
     if (optionAllowed(current, next)) return undefined;
     return current === "playing"
@@ -80,7 +72,9 @@ export default function AttendanceTab({
 
     return (
       <div
-        className={`player-card ${player.type !== "fixed" ? "guest-player-card" : ""}`}
+        className={`player-card${player.type !== "fixed" ? " guest-player-card" : ""}${
+          rowEditable ? "" : " player-card--readonly"
+        }`}
         key={player.id}
       >
         <div className="player-card-header">
@@ -97,7 +91,10 @@ export default function AttendanceTab({
           </strong>
         </div>
 
-        {ATTENDANCE_OPTIONS.map((option) => {
+        {/* A row you cannot change is just a name: the group heading above it already
+            says In / Out / If needed, and three greyed-out buttons per player made the
+            list ~2,600px long on a phone. */}
+        {rowEditable && ATTENDANCE_OPTIONS.map((option) => {
           const allowed = optionAllowed(current, option.value);
           return (
             <button
@@ -106,10 +103,8 @@ export default function AttendanceTab({
               className={`attendance-opt attendance-opt--${option.value}${
                 current === option.value ? " active" : ""
               }`}
-              disabled={!rowEditable || !allowed}
-              title={
-                !rowEditable ? disabledTitle(player) : fullTitle(current, option.value)
-              }
+              disabled={!allowed}
+              title={fullTitle(current, option.value)}
               onClick={() => saveAttendance(player.id, option.value)}
             >
               {option.label}

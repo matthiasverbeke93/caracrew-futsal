@@ -199,15 +199,15 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2627-2027-01-23-1800-hakuna-matata@caracrew.org
-DTSTAMP:20261209T154023Z
-SEQUENCE:0
-LAST-MODIFIED:20261209T154023Z
+DTSTAMP:20261221T132645Z
+SEQUENCE:1
+LAST-MODIFIED:20261221T132645Z
 DTSTART;TZID=Europe/Brussels:20270123T180000
 DTEND;TZID=Europe/Brussels:20270123T190000
 SUMMARY:Hakuna Matata vs K. Caracrew SK
 LOCATION:Kouter Leest
 DESCRIPTION:Competition: LZV Cup · 26-27\nAway at Hakuna Matata\nVenue: Ko
- uter Leest\nOpponent form: Very easy — position 10\, 1.20 pts/match\n\nM
+ uter Leest\nOpponent form: Very easy — position 10\, 1.00 pts/match\n\nM
  atch page: https://caracrew.org/?game=2627-2027-01-23-1800-hakuna-matata&s
  eason=2627
 URL:https://caracrew.org/?game=2627-2027-01-23-1800-hakuna-matata&season=26
@@ -359,15 +359,15 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2627-2027-04-22-2100-hakuna-matata@caracrew.org
-DTSTAMP:20261129T142918Z
-SEQUENCE:9
-LAST-MODIFIED:20261129T142918Z
+DTSTAMP:20261221T132645Z
+SEQUENCE:10
+LAST-MODIFIED:20261221T132645Z
 DTSTART;TZID=Europe/Brussels:20270422T210000
 DTEND;TZID=Europe/Brussels:20270422T220000
 SUMMARY:K. Caracrew SK vs Hakuna Matata
 LOCATION:Winketkaai Mechelen
 DESCRIPTION:Competition: LZV Cup · 26-27\nHome vs Hakuna Matata\nVenue: Wi
- nketkaai Mechelen\nOpponent form: Very easy — position 10\, 1.20 pts/mat
+ nketkaai Mechelen\nOpponent form: Very easy — position 10\, 1.00 pts/mat
  ch\n\nMatch page: https://caracrew.org/?game=2627-2027-04-22-2100-hakuna-m
  atata&season=2627
 URL:https://caracrew.org/?game=2627-2027-04-22-2100-hakuna-matata&season=26

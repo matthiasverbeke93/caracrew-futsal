@@ -24,15 +24,15 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:2627-2026-09-06-2100-vt-09@caracrew.org
-DTSTAMP:20261204T061607Z
-SEQUENCE:13
-LAST-MODIFIED:20261204T061607Z
+DTSTAMP:20261224T124357Z
+SEQUENCE:14
+LAST-MODIFIED:20261224T124357Z
 DTSTART;TZID=Europe/Brussels:20260906T200000
 DTEND;TZID=Europe/Brussels:20260906T210000
 SUMMARY:VT 09 vs K. Caracrew SK
 LOCATION:IHAM Mechelen
 DESCRIPTION:Competition: LZV Cup · 26-27\nAway at VT 09\nVenue: IHAM Meche
- len\nOpponent form: Very hard — position 2\, 2.70 pts/match\nResult: 4
+ len\nOpponent form: Very hard — position 2\, 2.50 pts/match\nResult: 4
  –6 (L\, K. Caracrew SK first)\n\nMatch page: https://caracrew.org/?game=
  2627-2026-09-06-2100-vt-09&season=2627
 URL:https://caracrew.org/?game=2627-2026-09-06-2100-vt-09&season=2627
@@ -77,17 +77,17 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2627-2026-10-22-2100-jan-breydel@caracrew.org
-DTSTAMP:20261208T170307Z
-SEQUENCE:15
-LAST-MODIFIED:20261208T170307Z
+DTSTAMP:20261224T124357Z
+SEQUENCE:16
+LAST-MODIFIED:20261224T124357Z
 DTSTART;TZID=Europe/Brussels:20261022T210000
 DTEND;TZID=Europe/Brussels:20261022T220000
 SUMMARY:K. Caracrew SK vs Jan Breydel
 LOCATION:Winketkaai Mechelen
 DESCRIPTION:Competition: LZV Cup · 26-27\nHome vs Jan Breydel\nVenue: Wink
- etkaai Mechelen\nOpponent form: Medium — position 6\, 1.50 pts/match\nRe
- sult: 2–3 (L\, K. Caracrew SK first)\n\nMatch page: https://caracrew.org
- /?game=2627-2026-10-22-2100-jan-breydel&season=2627
+ etkaai Mechelen\nOpponent form: Hard — position 5\, 1.60 pts/match\nResu
+ lt: 2–3 (L\, K. Caracrew SK first)\n\nMatch page: https://caracrew.org/?
+ game=2627-2026-10-22-2100-jan-breydel&season=2627
 URL:https://caracrew.org/?game=2627-2026-10-22-2100-jan-breydel&season=2627
 CATEGORIES:K. Caracrew SK,Futsal
 STATUS:CONFIRMED
@@ -129,17 +129,17 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2627-2026-11-23-2100-jan-breydel@caracrew.org
-DTSTAMP:20261208T170307Z
-SEQUENCE:15
-LAST-MODIFIED:20261208T170307Z
+DTSTAMP:20261224T124357Z
+SEQUENCE:16
+LAST-MODIFIED:20261224T124357Z
 DTSTART;TZID=Europe/Brussels:20261123T210000
 DTEND;TZID=Europe/Brussels:20261123T220000
 SUMMARY:Jan Breydel vs K. Caracrew SK
 LOCATION:Heiveld St-Katelijne-Waver
 DESCRIPTION:Competition: LZV Cup · 26-27\nAway at Jan Breydel\nVenue: Heiv
- eld St-Katelijne-Waver\nOpponent form: Medium — position 6\, 1.50 pts/ma
- tch\nResult: 4–2 (W\, K. Caracrew SK first)\n\nMatch page: https://carac
- rew.org/?game=2627-2026-11-23-2100-jan-breydel&season=2627
+ eld St-Katelijne-Waver\nOpponent form: Hard — position 5\, 1.60 pts/matc
+ h\nResult: 4–2 (W\, K. Caracrew SK first)\n\nMatch page: https://caracre
+ w.org/?game=2627-2026-11-23-2100-jan-breydel&season=2627
 URL:https://caracrew.org/?game=2627-2026-11-23-2100-jan-breydel&season=2627
 CATEGORIES:K. Caracrew SK,Futsal
 STATUS:CONFIRMED
@@ -182,17 +182,17 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2627-2027-01-14-2100-fc-tripel@caracrew.org
-DTSTAMP:20261222T125503Z
-SEQUENCE:9
-LAST-MODIFIED:20261222T125503Z
+DTSTAMP:20261224T124357Z
+SEQUENCE:10
+LAST-MODIFIED:20261224T124357Z
 DTSTART;TZID=Europe/Brussels:20270114T210000
 DTEND;TZID=Europe/Brussels:20270114T220000
 SUMMARY:K. Caracrew SK vs FC Tripel
 LOCATION:Winketkaai Mechelen
 DESCRIPTION:Competition: LZV Cup · 26-27\nHome vs FC Tripel\nVenue: Winket
- kaai Mechelen\nOpponent form: Hard — position 5\, 2.10 pts/match\n\nMatc
- h page: https://caracrew.org/?game=2627-2027-01-14-2100-fc-tripel&season=2
- 627
+ kaai Mechelen\nOpponent form: Medium — position 6\, 2.10 pts/match\n\nMa
+ tch page: https://caracrew.org/?game=2627-2027-01-14-2100-fc-tripel&season
+ =2627
 URL:https://caracrew.org/?game=2627-2027-01-14-2100-fc-tripel&season=2627
 CATEGORIES:K. Caracrew SK,Futsal
 STATUS:CONFIRMED
@@ -253,15 +253,15 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2627-2027-02-25-2100-vt-09@caracrew.org
-DTSTAMP:20261204T061607Z
-SEQUENCE:12
-LAST-MODIFIED:20261204T061607Z
+DTSTAMP:20261224T124357Z
+SEQUENCE:13
+LAST-MODIFIED:20261224T124357Z
 DTSTART;TZID=Europe/Brussels:20270225T210000
 DTEND;TZID=Europe/Brussels:20270225T220000
 SUMMARY:K. Caracrew SK vs VT 09
 LOCATION:Winketkaai Mechelen
 DESCRIPTION:Competition: LZV Cup · 26-27\nHome vs VT 09\nVenue: Winketkaai
-  Mechelen\nOpponent form: Very hard — position 2\, 2.70 pts/match\n\nMat
+  Mechelen\nOpponent form: Very hard — position 2\, 2.50 pts/match\n\nMat
  ch page: https://caracrew.org/?game=2627-2027-02-25-2100-vt-09&season=2627
 URL:https://caracrew.org/?game=2627-2027-02-25-2100-vt-09&season=2627
 CATEGORIES:K. Caracrew SK,Futsal
@@ -377,17 +377,17 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2627-2027-04-24-1930-fc-tripel@caracrew.org
-DTSTAMP:20261222T125503Z
-SEQUENCE:9
-LAST-MODIFIED:20261222T125503Z
+DTSTAMP:20261224T124357Z
+SEQUENCE:10
+LAST-MODIFIED:20261224T124357Z
 DTSTART;TZID=Europe/Brussels:20270424T193000
 DTEND;TZID=Europe/Brussels:20270424T203000
 SUMMARY:FC Tripel vs K. Caracrew SK
 LOCATION:Winketkaai Mechelen
 DESCRIPTION:Competition: LZV Cup · 26-27\nAway at FC Tripel\nVenue: Winket
- kaai Mechelen\nOpponent form: Hard — position 5\, 2.10 pts/match\n\nMatc
- h page: https://caracrew.org/?game=2627-2027-04-24-1930-fc-tripel&season=2
- 627
+ kaai Mechelen\nOpponent form: Medium — position 6\, 2.10 pts/match\n\nMa
+ tch page: https://caracrew.org/?game=2627-2027-04-24-1930-fc-tripel&season
+ =2627
 URL:https://caracrew.org/?game=2627-2027-04-24-1930-fc-tripel&season=2627
 CATEGORIES:K. Caracrew SK,Futsal
 STATUS:CONFIRMED

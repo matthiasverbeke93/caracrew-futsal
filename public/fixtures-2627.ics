@@ -252,6 +252,23 @@ CATEGORIES:K. Caracrew SK,Futsal
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2627-2027-02-21-2000-04united@caracrew.org
+DTSTAMP:20261227T115905Z
+SEQUENCE:0
+LAST-MODIFIED:20261227T115905Z
+DTSTART;TZID=Europe/Brussels:20270221T200000
+DTEND;TZID=Europe/Brussels:20270221T210000
+SUMMARY:K. Caracrew SK vs 04United
+LOCATION:Winketkaai Mechelen
+DESCRIPTION:Competition: LZV Cup · 26-27\nHome vs 04United\nVenue: Winketk
+ aai Mechelen\nOpponent form: Medium — position 7\, 1.00 pts/match\n\nMat
+ ch page: https://caracrew.org/?game=2627-2027-02-21-2000-04united&season=2
+ 627
+URL:https://caracrew.org/?game=2627-2027-02-21-2000-04united&season=2627
+CATEGORIES:K. Caracrew SK,Futsal
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2627-2027-02-25-2100-vt-09@caracrew.org
 DTSTAMP:20261224T124357Z
 SEQUENCE:13
